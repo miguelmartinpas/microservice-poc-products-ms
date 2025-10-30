@@ -1,10 +1,18 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { CreateProductV2Dto } from './dto/create-product.dto';
 import { UpdateProductV2Dto } from './dto/update-product.dto';
 import { ProductV2 } from './entities/product.entity';
+import { PrismaClient } from '@prisma/client';
 
 @Injectable()
-export class ProductsV2Service {
+export class ProductsV2Service extends PrismaClient implements OnModuleInit {
+  
+  private readonly logger = new Logger('ProductsService');
+
+  onModuleInit() {
+    this.$connect();
+    this.logger.log('Database connected');
+  }
 
   private products: ProductV2[] = []
 

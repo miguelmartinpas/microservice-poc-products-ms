@@ -103,3 +103,32 @@ commands:
 nest new products-ms
 
 next g res producs --no-spec
+
+validadores
+ npm install class-validator class-transformer
+
+env
+ npm install dotenv joi
+
+swagger
+ npm install --save @nestjs/swagger
+
+prisma
+ npm install prisma --save-dev
+
+ npx prisma init
+
+add in prisma.schema
+
+  provider = "prisma-client-js"
+  engineType = "library"
+  previewFeatures = ["clientExtensions"]
+
+add in prisma.config
+   
+  import 'dotenv/config';
+
+ npx prisma migrate dev --name init
+
+ npm install @prisma/client
+
